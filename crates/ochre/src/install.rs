@@ -709,7 +709,10 @@ mod tests {
     /// Places under a temporary folder and a registry key of the test's
     /// own, so the real installation and file types are never touched.
     fn test_places(name: &str) -> (Places, PathBuf, String) {
-        let root = temp(name);
+        // Its full name: Windows spells out a short one (RUNNER~1) when it
+        // reads the shortcut back.
+        let root = std::fs::canonicalize(temp(name)).unwrap();
+        let root = PathBuf::from(root.to_str().unwrap().trim_start_matches(r"\\?\"));
         let key = format!(r"{USER}\Software\OchreTest-{name}-{}", std::process::id());
         let places = Places {
             folder: root.join("Programs").join("Ochre"),
