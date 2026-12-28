@@ -1,0 +1,30 @@
+# The lantern again, in two layers (metal frame over a glow layer), saved
+# as an .ochre file and opened again. Run from the repository root:
+#   cargo run --release -p ochre -- run samples/lantern-layers.jsonl --out target/samples
+{"cmd": "new_document", "width": 16, "height": 16, "palette": ["#00000000", "#1e1a24", "#3d3542", "#6b5f6e", "#9a8c94", "#fff1b8", "#f7b84a", "#d9792b"]}
+{"cmd": "begin_transaction", "name": "Lantern in layers"}
+{"cmd": "set_layer", "name": "Glow"}
+{"cmd": "rect", "x": 5, "y": 6, "width": 6, "height": 6, "color": 6, "filled": true}
+{"cmd": "ellipse", "x": 6, "y": 7, "width": 4, "height": 4, "color": 5, "filled": true}
+{"cmd": "line", "x0": 5, "y0": 11, "x1": 10, "y1": 11, "color": 7}
+{"cmd": "pixels", "points": [[5, 6], [10, 6]], "color": 7}
+{"cmd": "stroke", "points": [[7, 10], [8, 10]], "color": 7}
+{"cmd": "add_layer", "name": "Metal"}
+{"cmd": "ellipse", "x": 6, "y": 0, "width": 4, "height": 3, "color": 1}
+{"cmd": "line", "x0": 5, "y0": 3, "x1": 10, "y1": 3, "color": 1}
+{"cmd": "line", "x0": 4, "y0": 4, "x1": 11, "y1": 4, "color": 3}
+{"cmd": "pixels", "points": [[4, 4], [11, 4]], "color": 1}
+{"cmd": "pixels", "points": [[6, 4]], "color": 4}
+{"cmd": "line", "x0": 3, "y0": 5, "x1": 12, "y1": 5, "color": 2}
+{"cmd": "line", "x0": 3, "y0": 12, "x1": 12, "y1": 12, "color": 2}
+{"cmd": "pixels", "points": [[3, 5], [12, 5], [3, 12], [12, 12]], "color": 1}
+{"cmd": "line", "x0": 4, "y0": 6, "x1": 4, "y1": 11, "color": 1}
+{"cmd": "line", "x0": 11, "y0": 6, "x1": 11, "y1": 11, "color": 1}
+{"cmd": "line", "x0": 5, "y0": 13, "x1": 10, "y1": 13, "color": 1}
+{"cmd": "end_transaction"}
+{"cmd": "save", "path": "target/samples/lantern.ochre"}
+# Hide the metal to check the glow layer on its own, then open the saved file
+{"cmd": "set_layer", "visible": false, "view": true}
+{"cmd": "open", "path": "target/samples/lantern.ochre"}
+{"cmd": "info"}
+{"cmd": "view", "zoom": 16, "grid": true}

@@ -1,0 +1,48 @@
+# The checks every change must pass, the same ones AGENTS.md
+# asks for before handing off code, and a build of the installer.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # One fixed version, so a new Rust release cannot fail a change that has
+  # nothing to do with it. Raise it on purpose.
+  RUST: 1.100.0-x86_64-pc-windows-gnu
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        # The project's scripts are written for Windows PowerShell.
+        shell: powershell
+    steps:
+      # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # The one-time setup in docs/architecture.md, "Building".
+      - name: Install Rust
+        run: .\.github\setup-rust.ps1
+      - name: Formatting
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Third-party notices are current
+        run: .\scripts\build-notices.ps1 -Check
+      - name: Tests of the library and the setup program
+        run: cargo test --locked -p ochre-core -p ochre-setup
+      # One at a time: side by side, a window test can miss its connection
+      # on a busy machine.
+      - name: Tests of the window and the programs
+        run: cargo test --locked -p ochre -- --test-threads=1
+      - name: The installer builds
+        run: .\scripts\build-setup.ps1

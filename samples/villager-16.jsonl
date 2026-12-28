@@ -1,0 +1,32 @@
+# A 16 px villager, first drawn by the
+# agent through the MCP server. Runs with `ochre run` too.
+{"cmd": "new_document", "width": 16, "height": 16, "palette": ["#00000000", "#2a1f2d", "#f2c79a", "#d9a07a", "#6b3e26", "#8c5634", "#5f8a42", "#3f6430", "#4a4e6e", "#3a2a22", "#e8998a"]}
+{"cmd": "begin_transaction", "name": "Villager"}
+# Head: hair cap, face, outline
+{"cmd": "ellipse", "x": 4, "y": 0, "width": 8, "height": 8, "color": 4, "filled": true}
+{"cmd": "rect", "x": 5, "y": 4, "width": 6, "height": 3, "color": 2, "filled": true}
+{"cmd": "pixels", "points": [[6, 3], [7, 3], [8, 3], [9, 3]], "color": 2}
+{"cmd": "pixels", "points": [[6, 2], [7, 1]], "color": 5}
+{"cmd": "ellipse", "x": 4, "y": 0, "width": 8, "height": 8, "color": 1}
+{"cmd": "pixels", "points": [[6, 5], [9, 5]], "color": 1}
+{"cmd": "pixels", "points": [[5, 6], [10, 6]], "color": 10, "view": true}
+# Body: shirt with a shaded side, sleeves, hands, belt
+{"cmd": "rect", "x": 4, "y": 8, "width": 8, "height": 3, "color": 6, "filled": true}
+{"cmd": "line", "x0": 10, "y0": 8, "x1": 10, "y1": 10, "color": 7}
+{"cmd": "rect", "x": 3, "y": 9, "width": 1, "height": 2, "color": 6, "filled": true}
+{"cmd": "rect", "x": 12, "y": 9, "width": 1, "height": 2, "color": 7, "filled": true}
+{"cmd": "pixels", "points": [[3, 11], [12, 11]], "color": 2}
+{"cmd": "line", "x0": 4, "y0": 11, "x1": 11, "y1": 11, "color": 9}
+{"cmd": "stroke", "points": [[3, 8], [2, 9], [2, 11], [3, 12]], "color": 1}
+{"cmd": "stroke", "points": [[12, 8], [13, 9], [13, 11], [12, 12]], "color": 1}
+{"cmd": "pixels", "points": [[4, 8], [11, 8]], "color": 1, "view": true}
+# Legs, boots
+{"cmd": "rect", "x": 5, "y": 12, "width": 6, "height": 2, "color": 8, "filled": true}
+{"cmd": "pixels", "points": [[7, 13], [8, 13]], "color": 0}
+{"cmd": "pixels", "points": [[4, 12], [4, 13], [11, 12], [11, 13]], "color": 1}
+{"cmd": "line", "x0": 4, "y0": 14, "x1": 6, "y1": 14, "color": 9}
+{"cmd": "line", "x0": 9, "y0": 14, "x1": 11, "y1": 14, "color": 9}
+{"cmd": "end_transaction"}
+{"cmd": "view", "zoom": 16, "grid": true}
+{"cmd": "export_png", "path": "target/samples/villager-16.png"}
+{"cmd": "export_png", "path": "target/samples/villager-16-x8.png", "scale": 8}

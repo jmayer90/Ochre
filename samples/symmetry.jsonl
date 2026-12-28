@@ -1,0 +1,17 @@
+# Symmetry: a small ornament drawn once and mirrored eight ways, then
+# per-tile symmetry on a tiled strip. Run from the repository root:
+#   cargo run --release -p ochre -- run samples/symmetry.jsonl --out target/samples
+{"cmd": "new_document", "width": 24, "height": 24, "palette": ["#00000000", "#2a2135", "#7d3c58", "#d26a5c", "#f2c374"]}
+{"cmd": "set_symmetry", "left_right": true, "top_bottom": true, "diagonal": true, "antidiagonal": true}
+{"cmd": "line", "x0": 2, "y0": 11, "x1": 9, "y1": 4, "color": 1}
+{"cmd": "line", "x0": 5, "y0": 11, "x1": 11, "y1": 5, "color": 2}
+{"cmd": "pixels", "points": [[11, 11], [10, 11], [9, 10]], "color": 4}
+{"cmd": "fill", "x": 8, "y": 9, "color": 3}
+{"cmd": "info"}
+{"cmd": "view", "zoom": 8}
+# Per tile: one stroke repeats mirrored inside its own tile only
+{"cmd": "new_document", "width": 32, "height": 8, "tile_width": 8, "tile_height": 8, "palette": ["#00000000", "#2a2135", "#d26a5c"]}
+{"cmd": "set_symmetry", "left_right": true, "per_tile": true}
+{"cmd": "line", "x0": 1, "y0": 1, "x1": 3, "y1": 6, "color": 1}
+{"cmd": "line", "x0": 9, "y0": 6, "x1": 10, "y1": 2, "color": 2}
+{"cmd": "view", "zoom": 8}

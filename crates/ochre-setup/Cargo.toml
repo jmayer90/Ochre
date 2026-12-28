@@ -1,0 +1,20 @@
+[package]
+name = "ochre-setup"
+description = "Ochre's setup program: one file that carries Ochre and installs it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+miniz_oxide.workspace = true
+rfd.workspace = true
+
+# build.rs compresses the programs it carries, and packs the icon.
+[build-dependencies]
+miniz_oxide.workspace = true
+png.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,35 @@
+# A 16 px lantern, drawn the way an agent
+# would: shapes and strokes on a small locked palette, as one transaction.
+# Run from the repository root:
+#   cargo run --release -p ochre -- run samples/lantern-16.jsonl --out target/samples
+{"cmd": "new_document", "width": 16, "height": 16, "palette": ["#00000000", "#1e1a24", "#3d3542", "#6b5f6e", "#9a8c94", "#fff1b8", "#f7b84a", "#d9792b"]}
+{"cmd": "begin_transaction", "name": "Lantern"}
+# Handle ring, then the cap
+{"cmd": "ellipse", "x": 6, "y": 0, "width": 4, "height": 3, "color": 1}
+{"cmd": "line", "x0": 5, "y0": 3, "x1": 10, "y1": 3, "color": 1}
+{"cmd": "line", "x0": 4, "y0": 4, "x1": 11, "y1": 4, "color": 3}
+{"cmd": "pixels", "points": [[4, 4], [11, 4]], "color": 1}
+{"cmd": "pixels", "points": [[6, 4]], "color": 4}
+# Top and bottom bands
+{"cmd": "line", "x0": 3, "y0": 5, "x1": 12, "y1": 5, "color": 2}
+{"cmd": "line", "x0": 3, "y0": 12, "x1": 12, "y1": 12, "color": 2}
+{"cmd": "pixels", "points": [[3, 5], [12, 5], [3, 12], [12, 12]], "color": 1}
+# Frame sides, glass, glowing core, wick
+{"cmd": "line", "x0": 4, "y0": 6, "x1": 4, "y1": 11, "color": 1}
+{"cmd": "line", "x0": 11, "y0": 6, "x1": 11, "y1": 11, "color": 1}
+{"cmd": "rect", "x": 5, "y": 6, "width": 6, "height": 6, "color": 6, "filled": true}
+{"cmd": "ellipse", "x": 6, "y": 7, "width": 4, "height": 4, "color": 5, "filled": true}
+{"cmd": "line", "x0": 5, "y0": 11, "x1": 10, "y1": 11, "color": 7}
+{"cmd": "pixels", "points": [[5, 6], [10, 6]], "color": 7}
+{"cmd": "stroke", "points": [[7, 10], [8, 10]], "color": 7}
+# Foot
+{"cmd": "line", "x0": 5, "y0": 13, "x1": 10, "y1": 13, "color": 1}
+{"cmd": "end_transaction"}
+{"cmd": "view", "zoom": 16, "grid": true}
+{"cmd": "read_pixels", "x": 3, "y": 0, "width": 10, "height": 14}
+{"cmd": "export_png", "path": "target/samples/lantern-16.png"}
+{"cmd": "export_png", "path": "target/samples/lantern-16-x8.png", "scale": 8}
+# The whole lantern is one undo step
+{"cmd": "undo"}
+{"cmd": "info"}
+{"cmd": "redo"}

@@ -1,0 +1,25 @@
+# A small street with a lamp post and a lit window, seen as the game shows it
+# by day, at dusk and at night. The lighting is the project's:
+# samples/ochre-scene.json. Its numbers are only an example. Run from the repository root:
+#   cargo run --release -p ochre -- run samples/night-street.jsonl --out target/samples
+{"cmd": "new_document", "width": 64, "height": 40, "palette": ["#00000000", "#4f7a3a", "#6b9a4a", "#8a6a48", "#a58a62", "#5a4a5e", "#3b3040", "#2a2230", "#ffd27a", "#f7b84a", "#c9b79a"]}
+{"cmd": "begin_transaction", "name": "Street"}
+# Grass, a path across, a little house wall with a window, a lamp post
+{"cmd": "rect", "x": 0, "y": 0, "width": 64, "height": 40, "color": 1, "filled": true}
+{"cmd": "fill", "x": 0, "y": 0, "color": 2, "dither": "checker", "dither_color": 1}
+{"cmd": "rect", "x": 0, "y": 26, "width": 64, "height": 8, "color": 3, "filled": true}
+{"cmd": "line", "x0": 0, "y0": 26, "x1": 63, "y1": 26, "color": 4}
+{"cmd": "rect", "x": 6, "y": 6, "width": 22, "height": 18, "color": 5, "filled": true}
+{"cmd": "rect", "x": 6, "y": 6, "width": 22, "height": 18, "color": 6}
+{"cmd": "rect", "x": 4, "y": 3, "width": 26, "height": 4, "color": 7, "filled": true}
+{"cmd": "rect", "x": 11, "y": 11, "width": 5, "height": 5, "color": 9, "filled": true}
+{"cmd": "rect", "x": 10, "y": 10, "width": 7, "height": 7, "color": 7}
+{"cmd": "rect", "x": 20, "y": 14, "width": 4, "height": 10, "color": 7, "filled": true}
+{"cmd": "line", "x0": 44, "y0": 10, "x1": 44, "y1": 25, "color": 7}
+{"cmd": "rect", "x": 42, "y": 6, "width": 5, "height": 4, "color": 7}
+{"cmd": "rect", "x": 43, "y": 7, "width": 3, "height": 2, "color": 8, "filled": true}
+{"cmd": "pixels", "points": [[43, 25], [45, 25]], "color": 7}
+{"cmd": "end_transaction"}
+{"cmd": "view_scene", "project": "samples/ochre-scene.json", "condition": "day"}
+{"cmd": "view_scene", "project": "samples/ochre-scene.json", "condition": "dusk"}
+{"cmd": "view_scene", "project": "samples/ochre-scene.json", "condition": "night"}

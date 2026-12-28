@@ -1,0 +1,19 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and local environment
+*.log
+.env
+.env.*
+
+# Claude Code agent worktrees (local only)
+/.claude/worktrees/
+
+# Build output
+target/
+
+# Private notes
+/notes/

@@ -1,0 +1,37 @@
+[package]
+name = "ochre"
+description = "Ochre: the editor window, the MCP server and the headless command runner."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+# Two programs. ochre-app is Ochre itself, built as a Windows
+# program so the window opens without a console beside it; the Start menu
+# and Explorer start it. ochre is a small console program for terminals and
+# agents: it runs ochre-app and passes its input and output through.
+default-run = "ochre"
+
+[[bin]]
+name = "ochre"
+path = "src/front.rs"
+
+[[bin]]
+name = "ochre-app"
+path = "src/main.rs"
+
+[dependencies]
+ochre-core.workspace = true
+serde_json.workspace = true
+eframe.workspace = true
+rfd.workspace = true
+
+[lints]
+workspace = true
+
+# Packs the icon's pictures in build.rs (already a dependency of the core).
+[build-dependencies]
+png.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true

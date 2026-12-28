@@ -1,0 +1,45 @@
+# Ochre's icon: a raised ochre tile with a pixel "O".
+# Remake the pictures from the repository's top folder with
+#   target/release/ochre.exe run crates/ochre/assets/icon.jsonl --out target/icon
+# The pictures go in this folder, where the build reads them; the views go
+# in target/icon.
+# The 16- and 32-pixel pictures are drawn; 48 is the 16 tripled, and 64 and
+# 256 are the 32 scaled. crates/ochre/build.rs packs them into the icon.
+# Colours: 1 outline, 2 shadow, 3 ochre, 4 highlight, 5 cream, 6 deep shadow.
+
+# 32 pixels, also scaled to 64 and 256.
+{"cmd": "new_document", "width": 32, "height": 32, "palette": ["#00000000", "#3b2210", "#9c5b1c", "#c98a2e", "#e8b055", "#fbefd2", "#6e3e14"]}
+{"cmd": "rect", "x": 1, "y": 1, "width": 30, "height": 30, "color": 1, "filled": true}
+{"cmd": "rect", "x": 2, "y": 2, "width": 28, "height": 28, "color": 3, "filled": true}
+{"cmd": "pixels", "points": [[1, 1], [30, 1], [1, 30], [30, 30]], "color": 0}
+{"cmd": "pixels", "points": [[2, 2], [29, 2], [2, 29], [29, 29]], "color": 1}
+{"cmd": "rect", "x": 3, "y": 2, "width": 26, "height": 1, "color": 4, "filled": true}
+{"cmd": "rect", "x": 2, "y": 3, "width": 1, "height": 26, "color": 4, "filled": true}
+{"cmd": "rect", "x": 3, "y": 29, "width": 26, "height": 1, "color": 2, "filled": true}
+{"cmd": "rect", "x": 29, "y": 3, "width": 1, "height": 26, "color": 2, "filled": true}
+{"cmd": "ellipse", "x": 8, "y": 8, "width": 18, "height": 18, "color": 6, "filled": true}
+{"cmd": "ellipse", "x": 7, "y": 7, "width": 18, "height": 18, "color": 5, "filled": true}
+{"cmd": "ellipse", "x": 11, "y": 11, "width": 10, "height": 10, "color": 6, "filled": true}
+{"cmd": "ellipse", "x": 12, "y": 12, "width": 10, "height": 10, "color": 3, "filled": true, "only": 6}
+{"cmd": "pixels", "points": [[19, 12], [24, 12], [12, 24], [12, 19]], "color": 3}
+{"cmd": "export_png", "path": "crates/ochre/assets/icon-32.png"}
+{"cmd": "export_png", "path": "crates/ochre/assets/icon-64.png", "scale": 2}
+{"cmd": "export_png", "path": "crates/ochre/assets/icon-256.png", "scale": 8}
+{"cmd": "view", "zoom": 16}
+
+# 16 pixels, also scaled to 48.
+{"cmd": "new_document", "width": 16, "height": 16, "palette": ["#00000000", "#3b2210", "#9c5b1c", "#c98a2e", "#e8b055", "#fbefd2", "#6e3e14"]}
+{"cmd": "rect", "x": 0, "y": 0, "width": 16, "height": 16, "color": 1, "filled": true}
+{"cmd": "rect", "x": 1, "y": 1, "width": 14, "height": 14, "color": 3, "filled": true}
+{"cmd": "rect", "x": 2, "y": 1, "width": 12, "height": 1, "color": 4, "filled": true}
+{"cmd": "rect", "x": 1, "y": 2, "width": 1, "height": 12, "color": 4, "filled": true}
+{"cmd": "rect", "x": 2, "y": 14, "width": 12, "height": 1, "color": 2, "filled": true}
+{"cmd": "rect", "x": 14, "y": 2, "width": 1, "height": 12, "color": 2, "filled": true}
+{"cmd": "pixels", "points": [[0, 0], [15, 0], [0, 15], [15, 15]], "color": 0}
+{"cmd": "pixels", "points": [[1, 1], [14, 1], [1, 14], [14, 14]], "color": 1}
+{"cmd": "ellipse", "x": 4, "y": 4, "width": 9, "height": 9, "color": 6, "filled": true}
+{"cmd": "ellipse", "x": 3, "y": 3, "width": 9, "height": 9, "color": 5, "filled": true}
+{"cmd": "rect", "x": 6, "y": 6, "width": 3, "height": 3, "color": 3, "filled": true}
+{"cmd": "export_png", "path": "crates/ochre/assets/icon-16.png"}
+{"cmd": "export_png", "path": "crates/ochre/assets/icon-48.png", "scale": 3}
+{"cmd": "view", "zoom": 16}

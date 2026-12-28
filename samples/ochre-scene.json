@@ -1,0 +1,11 @@
+{
+  "zoom": 4,
+  "screen": [480, 270],
+  "background": "#10131c",
+  "default": "day",
+  "conditions": {
+    "day": {},
+    "dusk": { "tint": "#ffb27a", "amount": 0.35, "lights": ["#ffd27a", "#f7b84a"], "glow_radius": 5, "glow_strength": 0.35 },
+    "night": { "tint": "#2a2f6e", "amount": 0.7, "lights": ["#ffd27a", "#f7b84a"], "glow_radius": 9, "glow_strength": 0.9 }
+  }
+}

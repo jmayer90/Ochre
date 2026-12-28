@@ -1,0 +1,23 @@
+# Every drawing command on a 48x40 canvas, to judge shapes by eye.
+#   cargo run --release -p ochre -- run samples/shapes.jsonl --out target/samples
+{"cmd": "new_document", "width": 48, "height": 40}
+# Lines at 1:1, 2:1, 3:1 and 1:2 slopes
+{"cmd": "line", "x0": 1, "y0": 1, "x1": 8, "y1": 8, "color": 1}
+{"cmd": "line", "x0": 1, "y0": 10, "x1": 10, "y1": 14, "color": 6}
+{"cmd": "line", "x0": 1, "y0": 16, "x1": 12, "y1": 19, "color": 9}
+{"cmd": "line", "x0": 11, "y0": 1, "x1": 14, "y1": 8, "color": 11}
+# Rectangles, outline and filled
+{"cmd": "rect", "x": 17, "y": 1, "width": 8, "height": 6, "color": 13}
+{"cmd": "rect", "x": 27, "y": 1, "width": 8, "height": 6, "color": 13, "filled": true}
+# Circles and ellipses
+{"cmd": "ellipse", "x": 17, "y": 9, "width": 9, "height": 9, "color": 7}
+{"cmd": "ellipse", "x": 27, "y": 9, "width": 10, "height": 10, "color": 8, "filled": true}
+{"cmd": "ellipse", "x": 38, "y": 1, "width": 9, "height": 17, "color": 10}
+{"cmd": "ellipse", "x": 17, "y": 21, "width": 20, "height": 8, "color": 12}
+# A pen stroke sampled pixel by pixel, as a hand on a mouse makes it:
+# raw (top) has L-shaped corners; pixel-perfect (bottom) drops them.
+{"cmd": "stroke", "points": [[1, 22], [2, 22], [2, 23], [3, 23], [3, 24], [4, 24], [4, 25], [5, 25], [5, 26], [6, 26], [7, 26], [7, 27], [8, 27], [9, 27], [10, 27], [10, 28], [11, 28], [12, 28], [13, 28], [14, 28]], "color": 2, "pixel_perfect": false}
+{"cmd": "stroke", "points": [[1, 30], [2, 30], [2, 31], [3, 31], [3, 32], [4, 32], [4, 33], [5, 33], [5, 34], [6, 34], [7, 34], [7, 35], [8, 35], [9, 35], [10, 35], [10, 36], [11, 36], [12, 36], [13, 36], [14, 36]], "color": 2}
+# Fill the inside of the outlined circle
+{"cmd": "fill", "x": 21, "y": 13, "color": 15}
+{"cmd": "view", "zoom": 12, "grid": true}

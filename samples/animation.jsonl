@@ -1,0 +1,18 @@
+# Animation: a ball dropping and squashing, four frames in four 8x8 slots,
+# played ping-pong, then exported as a GIF and a sprite sheet with its JSON.
+# Run from the repository root:
+#   cargo run --release -p ochre -- run samples/animation.jsonl --out target/samples
+{"cmd": "new_document", "width": 32, "height": 8, "tile_width": 8, "tile_height": 8, "palette": ["#00000000", "#2a2135", "#d26a5c", "#f2c374"]}
+{"cmd": "begin_transaction", "name": "Ball frames"}
+{"cmd": "ellipse", "x": 2, "y": 0, "width": 4, "height": 4, "color": 2, "filled": true}
+{"cmd": "ellipse", "x": 10, "y": 1, "width": 4, "height": 4, "color": 2, "filled": true}
+{"cmd": "ellipse", "x": 18, "y": 3, "width": 4, "height": 4, "color": 2, "filled": true}
+{"cmd": "ellipse", "x": 25, "y": 5, "width": 6, "height": 3, "color": 2, "filled": true}
+{"cmd": "pixels", "points": [[3, 1], [11, 2], [19, 4], [27, 5]], "color": 3}
+{"cmd": "line", "x0": 0, "y0": 7, "x1": 31, "y1": 7, "color": 1, "only": 0}
+{"cmd": "end_transaction"}
+{"cmd": "add_animation", "name": "bounce", "x": 0, "y": 0, "frames": 4, "frame_time": 90, "direction": "ping_pong"}
+{"cmd": "set_animation", "name": "bounce", "frame": 3, "frame_time": 160}
+{"cmd": "view_animation", "name": "bounce", "zoom": 8, "gif": true}
+{"cmd": "export_gif", "path": "target/samples/bounce.gif", "name": "bounce", "scale": 4}
+{"cmd": "export_sheet", "path": "target/samples/bounce-sheet.png", "scale": 2}

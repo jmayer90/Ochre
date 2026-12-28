@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ochre": {
+      "type": "stdio",
+      "command": "target/release/ochre.exe",
+      "args": ["mcp"]
+    }
+  }
+}

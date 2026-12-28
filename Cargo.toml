@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = ["crates/ochre-core", "crates/ochre", "crates/ochre-setup"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+# At the user's choice, as Rust itself and most Rust libraries are.
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+ochre-core = { path = "crates/ochre-core" }
+png = "0.18"
+# Already brought in by png; used directly by our zip code (ADR-0003).
+miniz_oxide = "0.8"
+crc32fast = "1.5"
+serde_json = "1"
+# The window: egui with OpenGL only. ADR-0001, ADR-0003. "clipboard"
+# copies and pastes pictures through arboard (MIT or Apache-2.0).
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "clipboard"] }
+egui_kittest = { version = "0.38", features = ["eframe"] }
+# Native open and save dialogs (MIT).
+rfd = { version = "0.18", default-features = false }
+# Animated GIF export (MIT or Apache-2.0), without its colour quantiser:
+# one new crate, as weezl is already here.
+gif = { version = "0.14", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# The release profile is Cargo's default: no debug info, symbols kept, so
+# the program stays small and backtraces still name functions.

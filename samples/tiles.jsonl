@@ -1,0 +1,37 @@
+# A tiled document: two 8x8 tiles drawn once, placed turned and mirrored
+# across a 4x3 grid, then one edited so every copy follows. Run from the
+# repository root:
+#   cargo run --release -p ochre -- run samples/tiles.jsonl --out target/samples
+{"cmd": "new_document", "width": 32, "height": 24, "tile_width": 8, "tile_height": 8, "palette": ["#00000000", "#2b3a26", "#4f7a3a", "#79a84e", "#b08850", "#d9b878"]}
+{"cmd": "begin_transaction", "name": "Grass and path"}
+# Grass in the first slot
+{"cmd": "fill", "x": 0, "y": 0, "color": 2, "in_tile": true}
+{"cmd": "pixels", "points": [[1, 1], [5, 2], [2, 5], [6, 6], [3, 3]], "color": 3}
+{"cmd": "pixels", "points": [[4, 1], [0, 4], [7, 3], [5, 7]], "color": 1}
+{"cmd": "add_tile", "x": 0, "y": 0}
+# A path edge in the second slot: grass above, earth below
+{"cmd": "fill", "x": 8, "y": 0, "color": 2, "in_tile": true}
+{"cmd": "rect", "x": 8, "y": 4, "width": 8, "height": 4, "color": 5, "filled": true}
+{"cmd": "line", "x0": 8, "y0": 4, "x1": 15, "y1": 4, "color": 4}
+{"cmd": "pixels", "points": [[10, 1], [13, 2]], "color": 3}
+{"cmd": "add_tile", "x": 8, "y": 0}
+# Grass everywhere else, turned for variety; the path edge turned to frame it
+{"cmd": "place_tile", "tile": 0, "x": 16, "y": 0, "turns": 1}
+{"cmd": "place_tile", "tile": 0, "x": 24, "y": 0, "mirrored": true}
+{"cmd": "place_tile", "tile": 1, "x": 0, "y": 8, "turns": 1}
+{"cmd": "place_tile", "tile": 1, "x": 8, "y": 8, "turns": 2}
+{"cmd": "place_tile", "tile": 1, "x": 16, "y": 8, "turns": 2, "mirrored": true}
+{"cmd": "place_tile", "tile": 1, "x": 24, "y": 8, "turns": 3}
+{"cmd": "place_tile", "tile": 0, "x": 0, "y": 16, "turns": 2}
+{"cmd": "place_tile", "tile": 0, "x": 8, "y": 16, "turns": 3}
+{"cmd": "place_tile", "tile": 0, "x": 16, "y": 16, "mirrored": true, "turns": 1}
+{"cmd": "place_tile", "tile": 0, "x": 24, "y": 16}
+{"cmd": "end_transaction"}
+{"cmd": "view", "zoom": 8}
+# A flower on the grass tile: every grass slot gets it, each turned its way
+{"cmd": "pixels", "points": [[2, 2]], "color": 5, "view": true}
+{"cmd": "view_tiles", "tile": 1, "repeat": 3, "zoom": 8}
+{"cmd": "info"}
+{"cmd": "save", "path": "target/samples/tiles.ochre"}
+{"cmd": "open", "path": "target/samples/tiles.ochre"}
+{"cmd": "view", "zoom": 8}

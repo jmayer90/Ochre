@@ -1,0 +1,28 @@
+# Terrain: six hand-drawn 8x8 pieces of a pond become a 47-tile blob set,
+# then sand and water are painted with it and it goes out for Tiled.
+# Pieces, left to right: sand; an island of water; a strip of water running
+# left to right; a strip running up and down; a cross (four sides joined,
+# corners open); open water.
+# Run from the repository root:
+#   cargo run --release -p ochre -- run samples/terrain.jsonl --out target/samples
+{"cmd": "new_document", "width": 64, "height": 48, "tile_width": 8, "tile_height": 8, "palette": ["#00000000", "#2a2135", "#e6c98a", "#3f7fbf", "#bfe3f2"]}
+{"cmd": "begin_transaction", "name": "Pond pieces"}
+{"cmd": "rect", "x": 0, "y": 0, "width": 32, "height": 8, "color": 2, "filled": true}
+{"cmd": "rect", "x": 9, "y": 1, "width": 6, "height": 6, "color": 3, "filled": true}
+{"cmd": "rect", "x": 9, "y": 1, "width": 6, "height": 6, "color": 1}
+{"cmd": "rect", "x": 16, "y": 1, "width": 8, "height": 6, "color": 3, "filled": true}
+{"cmd": "line", "x0": 16, "y0": 1, "x1": 23, "y1": 1, "color": 1}
+{"cmd": "line", "x0": 16, "y0": 6, "x1": 23, "y1": 6, "color": 1}
+{"cmd": "rect", "x": 25, "y": 0, "width": 6, "height": 8, "color": 3, "filled": true}
+{"cmd": "line", "x0": 25, "y0": 0, "x1": 25, "y1": 7, "color": 1}
+{"cmd": "line", "x0": 30, "y0": 0, "x1": 30, "y1": 7, "color": 1}
+{"cmd": "rect", "x": 32, "y": 0, "width": 16, "height": 8, "color": 3, "filled": true}
+{"cmd": "pixels", "points": [[32, 0], [39, 0], [32, 7], [39, 7]], "color": 2}
+{"cmd": "pixels", "points": [[33, 0], [32, 1], [38, 0], [39, 1], [32, 6], [33, 7], [39, 6], [38, 7]], "color": 1}
+{"cmd": "pixels", "points": [[42, 2], [43, 2], [45, 5]], "color": 4}
+{"cmd": "end_transaction"}
+{"cmd": "generate_terrain", "name": "pond", "layout": "blob", "x": 0, "y": 0, "terrain": "water", "background": "sand"}
+{"cmd": "paint_terrain", "set": "pond", "terrain": 1, "points": [[0, 8], [8, 8], [16, 8], [24, 8], [32, 8], [40, 8], [48, 8], [56, 8], [0, 16], [8, 16], [16, 16], [24, 16], [32, 16], [40, 16], [48, 16], [56, 16], [0, 24], [8, 24], [16, 24], [24, 24], [32, 24], [40, 24], [48, 24], [56, 24], [0, 32], [8, 32], [16, 32], [24, 32], [32, 32], [40, 32], [48, 32], [56, 32], [0, 40], [8, 40], [16, 40], [24, 40], [32, 40], [40, 40], [48, 40], [56, 40]]}
+{"cmd": "paint_terrain", "set": "pond", "terrain": 2, "points": [[16, 16], [24, 16], [32, 16], [16, 24], [24, 24], [32, 24], [40, 24], [24, 32], [32, 32], [40, 32], [56, 40]]}
+{"cmd": "view", "zoom": 6}
+{"cmd": "export_tiled", "path": "target/samples/pond.tmx"}
